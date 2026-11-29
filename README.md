@@ -47,7 +47,7 @@ Os pacotes `node-fetch`, `nodemon`, `postcss` e `tailwindcss` estão no `package
 ### Como executar
 
 1. Na máquina: `npm install` e depois `npm start`, que roda `node src/main.js`. Execute sempre a partir da raiz do projeto.
-2. Em container: `docker buildx build --no-cache -t bitcoin-puzzle-lab .` e depois `docker run -it --name bitcoin-puzzle-lab -p 3000:3000 bitcoin-puzzle-lab`.
+2. Em container: `docker build -t bitcoin-puzzle-lab .` e depois `docker run -it --name bitcoin-puzzle-lab -p 3000:3000 bitcoin-puzzle-lab`.
 
 ## Fluxo de execução
 
