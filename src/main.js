@@ -58,7 +58,7 @@ async function menu() {
             const criarWorker = (bloco, blocoId) => {
                 return new Promise((resolve, reject) => {
                     const worker = new Worker('./src/worker.js');
-                    worker.postMessage({ key: bloco.inicio, min: bloco.inicio, max: bloco.fim, blocoId, found: control.found });
+                    worker.postMessage({ key: bloco.inicio, min: bloco.inicio, max: bloco.fim, blocoId, found: control.found, random: false });
 
                     worker.on('message', (message) => {
                         if (message.found) {
@@ -68,6 +68,8 @@ async function menu() {
                         }
                         if (message.completed) {
                             console.log(`Bloco ${message.blocoId} completado sem encontrar chave.`);
+                            // O worker fica vivo enquanto escuta o parentPort; encerra para o processo poder terminar.
+                            worker.terminate();
                             resolve();
                         }
                     });

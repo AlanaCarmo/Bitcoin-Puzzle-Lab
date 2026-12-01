@@ -9,7 +9,7 @@ Prioridade sugerida: busca (T-01 a T-04), depois segurança (T-05 e T-06), depoi
 - [x] **T-01** Busca sequencial: testar a chave inicial e parar quando `key` passar do `max` da faixa, avisando "faixa concluída sem achar chave".
   Origem: T-01, T-02 (PA-01, PA-02).
   Aceite: em faixa pequena, a chave inicial é encontrada; sem a chave na faixa, o programa termina sozinho.
-- [ ] **T-02** Dar sentido às opções 4 e 5: opção 4 sequencial por bloco (parando no fim e enviando `completed`), opção 5 aleatória. Respeitar a flag `random` no worker.
+- [x] **T-02** Dar sentido às opções 4 e 5: opção 4 sequencial por bloco (parando no fim e enviando `completed`), opção 5 aleatória. Respeitar a flag `random` no worker.
   Origem: T-03 (PA-03).
   Aceite: a opção 4 percorre cada bloco em ordem e encerra; a opção 5 mantém o sorteio.
 - [ ] **T-03** Worker: sortear o deslocamento com `BigInt` (sem `Number(totalChaves)`), corrigir o progresso percentual e fazer o laço ceder ao event loop (o `continue` em `src/worker.js` nunca cede, então mensagens do processo principal não são processadas).
