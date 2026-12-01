@@ -6,7 +6,7 @@ Prioridade sugerida: busca (T-01 a T-04), depois segurança (T-05 e T-06), depoi
 
 ## Busca
 
-- [ ] **T-01** Busca sequencial: testar a chave inicial e parar quando `key` passar do `max` da faixa, avisando "faixa concluída sem achar chave".
+- [x] **T-01** Busca sequencial: testar a chave inicial e parar quando `key` passar do `max` da faixa, avisando "faixa concluída sem achar chave".
   Origem: T-01, T-02 (PA-01, PA-02).
   Aceite: em faixa pequena, a chave inicial é encontrada; sem a chave na faixa, o programa termina sozinho.
 - [ ] **T-02** Dar sentido às opções 4 e 5: opção 4 sequencial por bloco (parando no fim e enviando `completed`), opção 5 aleatória. Respeitar a flag `random` no worker.

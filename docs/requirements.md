@@ -33,6 +33,7 @@ Programa de terminal que testa chaves privadas de Bitcoin dentro de uma faixa es
 | 4 | Dividir em blocos | N blocos, um worker por bloco, chaves sorteadas no bloco |
 | 5 | Dividir em blocos (Randomico) | Idêntico à 4 (a flag `random` é ignorada) |
 
+- **RN-18** Nas opções 1 a 3, a busca percorre a faixa de forma inclusiva: testa a chave inicial e segue até o máximo da faixa. Se passar do máximo sem acerto, imprime "Faixa concluída sem achar chave." e encerra.
 - **RN-10** Nas opções 4 e 5, o número de blocos é perguntado; vazio ou 0 usa o número de CPUs.
 - **RN-11** Tamanho do bloco = (máximo - mínimo) / N (divisão inteira). O bloco i começa em mínimo + tamanho x i; o último termina no máximo da faixa. Os blocos são impressos antes da busca.
 - **RN-12** Na busca por blocos, cada tentativa sorteia um deslocamento no bloco e pula chaves testadas há pouco. A memória guarda até 1.000.000 chaves; acima disso descarta a metade mais antiga.
