@@ -34,5 +34,5 @@ Lacunas conhecidas do projeto e do ambiente, com a mitigação quando houver. Ga
 
 ## G-07 Push por HTTPS sem credencial
 
-- Gap: o remoto `origin` usa HTTPS e não há credencial configurada nesta máquina; `gh` não está instalado.
-- Mitigação: push via SSH pela URL explícita, sem alterar o remoto, conferido com `git ls-remote` (regra no `CLAUDE.md`).
+- Gap: o remoto `origin` usa HTTPS e o git não tem credencial configurada para ele nesta máquina.
+- Mitigação: push via SSH pela URL explícita, sem alterar o remoto, conferido com `git ls-remote` (regra no `CLAUDE.md`). PRs são abertos com o `gh`, já instalado e autenticado.
