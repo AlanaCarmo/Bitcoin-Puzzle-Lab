@@ -13,10 +13,14 @@ async function encontrarBitcoins(key, min, max) {
 
     console.log('Buscando Bitcoins...');
 
+    // max chega como string hexadecimal (ranges.js) ou BigInt, conforme a opção do menu.
+    const lastKey = BigInt(max);
+    let foundKey = null;
+
     let running = true
     const executeLoop = async () => {
-        while (running) {
-            key++;
+        // A faixa é inclusiva: testa de key até max, inclusive a chave inicial.
+        while (running && key <= lastKey) {
             let pkey = key.toString(16);
             pkey = `${zeroes[pkey.length]}${pkey}`;
 
@@ -60,10 +64,16 @@ async function encontrarBitcoins(key, min, max) {
                 }
 
                 console.log('ACHEI!!!! 🎉🎉🎉🎉🎉')
+                foundKey = pkey
                 running = false
             }
 
+            key++;
             await new Promise(resolve => setImmediate(resolve));
+        }
+
+        if (foundKey === null) {
+            console.log('Faixa concluída sem achar chave.');
         }
     };
 
@@ -77,6 +87,7 @@ async function encontrarBitcoins(key, min, max) {
     }
 
     console.log('Processo interrompido ou concluído.');
+    return foundKey;
 }
 
 
