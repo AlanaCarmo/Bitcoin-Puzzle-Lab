@@ -16,8 +16,11 @@ async function encontrarBitcoinsWorker(key, min, max, workerData) {
     let chavesVerificadas = 0;
     //foi adicionado um limite de chaves para evitar lotar a memória
     const maxTestadasSize = 1_000_000;
+    // Opção 4: percorre o bloco em ordem. Opção 5: sorteia chaves dentro do bloco.
+    const aleatorio = workerData.random === true;
+    let proximaChave = BigInt(min);
 
-    console.log(`Worker para Bloco ${blocoId}: Buscando Bitcoins de forma aleatória...`);
+    console.log(`Worker para Bloco ${blocoId}: Buscando Bitcoins de forma ${aleatorio ? 'aleatória' : 'sequencial'}...`);
 
     let running = true;
     const executeLoop = async () => {
@@ -27,14 +30,27 @@ async function encontrarBitcoinsWorker(key, min, max, workerData) {
                 return;
             }
 
-            const randomOffset = BigInt(Math.floor(Math.random() * Number(totalChaves)));
-            key = BigInt(min) + randomOffset;
+            let pkey;
+            if (aleatorio) {
+                const randomOffset = BigInt(Math.floor(Math.random() * Number(totalChaves)));
+                key = BigInt(min) + randomOffset;
 
-            let pkey = key.toString(16);
-            pkey = `${zeroes[pkey.length]}${pkey}`;
+                pkey = key.toString(16);
+                pkey = `${zeroes[pkey.length]}${pkey}`;
 
-            if (testadas.has(pkey)) continue;
-            testadas.add(pkey);
+                if (testadas.has(pkey)) continue;
+                testadas.add(pkey);
+            } else {
+                // O bloco é inclusivo: ao passar do max, avisa o processo principal e encerra.
+                if (proximaChave > BigInt(max)) {
+                    parentPort.postMessage({ completed: true, blocoId });
+                    return;
+                }
+                key = proximaChave++;
+
+                pkey = key.toString(16);
+                pkey = `${zeroes[pkey.length]}${pkey}`;
+            }
             chavesVerificadas++;
 
             if (testadas.size > maxTestadasSize) {
