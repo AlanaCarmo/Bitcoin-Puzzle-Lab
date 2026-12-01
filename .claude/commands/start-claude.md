@@ -1,0 +1,1 @@
+Leia o CLAUDE.md e execute as atividades informadas por ele.
