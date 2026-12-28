@@ -54,6 +54,7 @@ Origem: https://github.com/lmajowka/btc-finder
   - para cada opção descrever "que é", "exemplo", "pros", "contras"
   - e uma opção em branco para o usuario escrever outro item se necessario
   - questionario e alternativas em pt-br
+- Perguntas ao usuário e descrições de comandos e ferramentas sempre em pt-br.
 - Novas regras de definição devem ser incluidas em CLAUDE.md mediante solicitação.
 - Evite puxar informações extensas para a janela de contexto, preze por uso eficiente de tokens.
 - Jamais utilizar credenciais reais nos testes de integração.
@@ -73,6 +74,17 @@ Origem: https://github.com/lmajowka/btc-finder
     - Não use separadores textuais, emojis, e evite poluição textual comente apenas o que for relevante com a perspectiva de lógica de código ou RN.
     - Adote sempre uma única forma de fazer cada tarefa, priorizando simplicidade e consistência.
     - Nos testes unitarios jamais utilizar credenciais de ambientes reais.
+
+## QA antes de todo pull request
+
+- Nunca abra um pull request sem antes rodar o subagente `qa-pr` na versão atual do código.
+- Ao chamar o `qa-pr`, passe a descrição da tarefa, os critérios de aceite e a branch de destino.
+- Conforme o veredito:
+  - **APROVADO**: faça commit dos testes novos, abra o PR e inclua o relatório do QA na descrição.
+  - **REPROVADO**: não abra o PR. Mostre as falhas, corrija o código da aplicação e rode o `qa-pr` de novo. Se reprovar duas vezes seguidas pelo mesmo motivo, pare e pergunte ao usuário.
+  - **PRECISA DE DECISÃO**: não abra o PR. Mostre ao usuário a regra antiga, a nova e o teste afetado, e espere a resposta. Se o usuário confirmar a mudança de regra, chame o `qa-pr` de novo informando essa confirmação, para que ele atualize o teste.
+  - **BLOQUEADO**: não abra o PR. Informe ao usuário o que impediu os testes.
+- Se o código da aplicação mudar depois da aprovação, rode o `qa-pr` novamente.
 
 ## Convenções do código
 
