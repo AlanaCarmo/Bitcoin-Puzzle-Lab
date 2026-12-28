@@ -28,9 +28,11 @@ Origem: https://github.com/lmajowka/btc-finder
 - Em cada pergunta, inclua a opção "Solicitar nova melhoria", para que o usuário possa propor itens que ainda não estejam no roadmap.
 - Ao concluir uma task, faça o commit no git somente após a aprovação explícita do usuário.
 - Antes de commitar, mostre a mensagem de commit sugerida e aguarde o ok.
+- Alterações pedidas diretamente no prompt, fora das tasks, seguem o mesmo fluxo de envio ao GitHub: mensagem de commit sugerida, commit após aprovação, push após nova aprovação e pergunta sobre abrir PR.
 
 ## Como trabalhar neste projeto
 
+- Responda ao usuário sempre em português (pt-br), inclusive nas mensagens intermediárias e nos resumos.
 - Antes de alterar uma área, leia a spec dela e as RN envolvidas.
 - Todas as decisões devem ser documentadas em docs/DECISIONS.md
 - Documente eventuais gaps em docs/GAPS.md e sua mitigação se aplicavel.
