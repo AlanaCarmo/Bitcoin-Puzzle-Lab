@@ -20,6 +20,14 @@ Origem: https://github.com/lmajowka/btc-finder
 - `docs/specs/`: uma spec por área (busca sequencial, busca por blocos, interface web).
 - `docs/tasks.md`: backlog de melhorias com critérios de aceite (T-xx), derivado dos pontos de atenção (PA-xx).
 
+## Testes
+
+- Linguagem: JavaScript, Node.js 20 com ES Modules.
+- Ferramenta: runner nativo `node --test` com `node:assert/strict` e `t.mock`, sem dependências extras.
+- Local: `test/<modulo>.test.js`; utilitários em `test/helpers.js` e `test/terminal.js`.
+- Comando: `npm test` (roda `node --test test/*.test.js`).
+- O resultado esperado de cada teste vem de `docs/requirements.md`, fonte oficial das regras de negócio. Cada teste cita a RN que protege.
+
 ## Fluxo de branch (obrigatório)
 
 Execute este fluxo ANTES de qualquer outra tarefa, em dois momentos:

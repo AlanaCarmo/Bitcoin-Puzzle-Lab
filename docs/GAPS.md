@@ -4,8 +4,8 @@ Lacunas conhecidas do projeto e do ambiente, com a mitigação quando houver. Ga
 
 ## G-01 Sem testes automatizados
 
-- Gap: não existe nenhum teste; regressões na busca ou na derivação de endereço só aparecem rodando o programa.
-- Mitigação: T-08 (testes com `node --test`). Até lá, validar lógica com faixas minúsculas (carteiras 1 a 10).
+- Gap: a base de testes existe (`test/`, D-03), mas ainda não foi executada, e RN-10, RN-12 (limite de memória), RN-13 (encerramento pelo processo principal), RN-14, RN-16 e RN-17 seguem sem teste, pois exigem mudança no código. O RNF-04 do `requirements.md` ("não há testes") ficou desatualizado.
+- Mitigação: rodar `npm test` em ambiente com Node 20 (G-02). Cobrir as regras restantes quando as tasks de código as tornarem testáveis.
 
 ## G-02 Node.js ausente na máquina de desenvolvimento
 
@@ -36,3 +36,16 @@ Lacunas conhecidas do projeto e do ambiente, com a mitigação quando houver. Ga
 
 - Gap: o remoto `origin` usa HTTPS e o git não tem credencial configurada para ele nesta máquina.
 - Mitigação: push via SSH pela URL explícita, sem alterar o remoto, conferido com `git ls-remote` (regra no `CLAUDE.md`). PRs são abertos com o `gh`, já instalado e autenticado.
+
+## G-08 Entradas sem regra definida
+
+- Gap: o `requirements.md` não define o resultado de três entradas, que ficaram sem teste:
+  - RN-01: `"5abc"` é aceito como 5 pelo `parseInt` e depois quebra em `ranges[NaN]`.
+  - Modo 3: hexadecimal inválido lança `SyntaxError`.
+  - RN-11: faixa com menos chaves que blocos gera blocos com fim antes do início.
+- Mitigação: definir a regra no `requirements.md` antes de testar. O hex inválido já tem aceite na T-04.
+
+## G-09 Modo 1 descrito como "a partir do mínimo"
+
+- Gap: a tabela de modos do `requirements.md` diz "sequencial a partir do mínimo da faixa", mas a chave mínima não é testada; o teste fixa o início em mínimo + 1, por decisão da usuária (D-03). Isso conflita com o aceite da T-01.
+- Mitigação: deixar explícito no `requirements.md` e revisar o aceite da T-01 quando ela for implementada.
