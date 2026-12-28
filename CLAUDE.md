@@ -25,7 +25,7 @@ Origem: https://github.com/lmajowka/btc-finder
 - Linguagem: JavaScript, Node.js 20 com ES Modules.
 - Ferramenta: runner nativo `node --test` com `node:assert/strict` e `t.mock`, sem dependências extras.
 - Local: `test/<modulo>.test.js`; utilitários em `test/helpers.js` e `test/terminal.js`.
-- Comando: `npm test` (roda `node --test test/*.test.js`).
+- Comando: `npm test` (roda `node --test test/*.test.js`). Sem Node no host, rode em contêiner temporário: `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/app -w /app node:20 npm test`.
 - O resultado esperado de cada teste vem de `docs/requirements.md`, fonte oficial das regras de negócio. Cada teste cita a RN que protege.
 
 ## Fluxo de branch (obrigatório)
@@ -129,16 +129,26 @@ Execute este fluxo ANTES de qualquer outra tarefa, em dois momentos:
     - Adote sempre uma única forma de fazer cada tarefa, priorizando simplicidade e consistência.
     - Nos testes unitarios jamais utilizar credenciais de ambientes reais.
 
-## QA antes de todo pull request
+## QA antes de abrir pull request
 
-- Nunca abra um pull request sem antes rodar o subagente `qa-pr` na versão atual do código.
-- Ao chamar o `qa-pr`, passe a descrição da tarefa, os critérios de aceite e a branch de destino.
+Antes de abrir um PR, pergunte qual teste eu quero e espere minha resposta:
+
+1. **Regressivo**: verifica se o que já existia continua funcionando.
+2. **Novas alterações**: testa só o que mudou neste PR.
+3. **Completo**: os dois.
+4. **Não testar**: abre o PR sem QA.
+
+- Junto com a pergunta, recomende uma opção em uma frase, com base no que mudou. Se só mudou documentação ou a pasta .claude, recomende "Não testar".
+- Se eu já tiver dito a opção no pedido, não pergunte de novo.
+- Nas opções 1 a 3, chame o subagente `qa-pr` informando o modo, a descrição da tarefa, os critérios de aceite e a branch de destino.
+- Na opção 4, não chame o `qa-pr`. Abra o PR e escreva na descrição: "QA não executado, por decisão da autora".
 - Conforme o veredito:
-  - **APROVADO**: mostre a mensagem de commit dos testes novos e aguarde o ok; depois siga a skill `criar-pr`, incluindo o relatório do QA na descrição.
-  - **REPROVADO**: não abra o PR. Mostre as falhas, corrija o código da aplicação e rode o `qa-pr` de novo. Se reprovar duas vezes seguidas pelo mesmo motivo, pare e pergunte ao usuário.
-  - **PRECISA DE DECISÃO**: não abra o PR. Mostre ao usuário a regra antiga, a nova e o teste afetado, e espere a resposta. Se o usuário confirmar a mudança de regra, chame o `qa-pr` de novo informando essa confirmação, para que ele atualize o teste.
-  - **BLOQUEADO**: não abra o PR. Informe ao usuário o que impediu os testes.
-- Se o código da aplicação mudar depois da aprovação, rode o `qa-pr` novamente.
+  - **APROVADO**: mostre a mensagem de commit dos testes novos e aguarde o ok; depois siga a skill `criar-pr`, incluindo na descrição o modo usado e o relatório.
+  - **REPROVADO**: não abra o PR. Mostre as falhas e pergunte se deve corrigir.
+  - **PRECISA DE DECISÃO**: não abra o PR. Mostre a regra antiga, a nova e o teste afetado, e espere minha resposta.
+  - **BLOQUEADO**: não abra o PR. Diga o que impediu os testes.
+  - **NÃO SE APLICA**: siga como na opção 4 e escreva na descrição: "QA não se aplica: a mudança não tem código".
+- Se o código mudar depois da aprovação, rode de novo no mesmo modo.
 
 ## Convenções do código
 

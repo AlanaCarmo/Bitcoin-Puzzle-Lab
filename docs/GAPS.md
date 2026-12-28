@@ -10,7 +10,7 @@ Lacunas conhecidas do projeto e do ambiente, com a mitigação quando houver. Ga
 ## G-02 Node.js ausente na máquina de desenvolvimento
 
 - Gap: `node` não está instalado localmente; não é possível rodar o programa nem testes direto no host.
-- Mitigação: executar e validar em Docker (`docker build -t bitcoin-puzzle-lab .`), conforme a regra de ambientes de integração em Docker.
+- Mitigação: rodar o programa em Docker (`docker build -t bitcoin-puzzle-lab .`) e os testes em contêiner `node:20` temporário, com o comando da seção "Testes" do `CLAUDE.md` (D-05).
 
 ## G-03 Chaves privadas em texto puro
 
