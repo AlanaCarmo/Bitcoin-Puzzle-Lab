@@ -35,3 +35,14 @@ Registro das decisões do projeto. Cada item: contexto, decisão e consequência
 - Contexto: o merge da `main` em `docs/claude-md-qa-pr` não teve conflito de texto, mas deixou duas regras de idioma sobrepostas e o veredito APROVADO do `qa-pr` autorizando commit e PR sem confirmação, em conflito com as regras de commit e com a skill `criar-pr`.
 - Decisão: unir as regras de idioma em uma só; o APROVADO passa a exigir o ok da usuária para o commit dos testes novos e a seguir a skill `criar-pr`.
 - Consequência: o QA não dispensa nenhuma aprovação; commit, push e PR seguem o fluxo de confirmação do `CLAUDE.md`.
+
+## D-05 QA por modos e sem subir a aplicação
+
+- Data: 2026-12-28
+- Contexto: o `qa-pr` subia a aplicação em Docker a cada PR, com custo alto, mesmo quando a mudança era só documentação. O host não tem Node (G-02).
+- Decisão:
+  - Antes de abrir um PR, a usuária escolhe o QA: regressivo, novas alterações, completo ou não testar. A recomendação se baseia no que mudou; só documentação ou `.claude` recomenda "não testar".
+  - O `qa-pr` testa só por testes automatizados, com mocks, sem subir a aplicação, e com limites de leitura e de quantidade de testes. O Docker fica restrito a um contêiner `node:20` temporário (`--rm`, usuário da máquina) para rodar `npm test`.
+  - Novo veredito NÃO SE APLICA, tratado como "não testar".
+  - O APROVADO continua exigindo o ok da usuária para o commit dos testes novos (mantém D-04).
+- Consequência: o QA não verifica a subida da aplicação nem integrações reais; isso aparece sempre em "Não verificado". Uma `node_modules` sem permissão de escrita para o usuário leva a BLOQUEADO.
