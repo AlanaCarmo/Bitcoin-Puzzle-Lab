@@ -20,6 +20,51 @@ Origem: https://github.com/lmajowka/btc-finder
 - `docs/specs/`: uma spec por área (busca sequencial, busca por blocos, interface web).
 - `docs/tasks.md`: backlog de melhorias com critérios de aceite (T-xx), derivado dos pontos de atenção (PA-xx).
 
+## Fluxo de branch (obrigatório)
+
+Execute este fluxo ANTES de qualquer outra tarefa, em dois momentos:
+- ao iniciar uma sessão, já na primeira mensagem do usuário;
+- depois que um PR for concluído (merge feito).
+
+### Passos
+
+1. Rode `git status --porcelain`. Se houver alterações não commitadas, PARE,
+   mostre os arquivos e pergunte se deve fazer commit, stash ou cancelar.
+   Nunca descarte alterações por conta própria.
+2. Atualize a main:
+   - `git checkout main`
+   - `git pull --ff-only origin main`
+   Se algum comando falhar, PARE e mostre o erro. Não use `reset --hard` nem `--force`.
+3. Liste as branches abertas (ainda não mescladas na main), da mais recente
+   para a mais antiga:
+   - `git fetch --prune origin`
+   - `git for-each-ref --sort=-committerdate --no-merged=origin/main --format='%(refname:short) | %(committerdate:relative)' refs/heads refs/remotes/origin`
+   Se uma branch existir local e no remoto, mostre-a uma vez só, sem o prefixo `origin/`.
+   Se houver mais de 3, mostre antes a lista completa numerada em texto.
+4. Use a ferramenta AskUserQuestion para perguntar:
+   "Em qual branch devemos trabalhar?"
+   As opções devem seguir esta ordem:
+   1. `main (Recomendado)`: voltar para a main atualizada e começar dela
+   2. a 4. As 3 branches abertas mais recentes, com a data do último commit
+   Se não houver branches abertas, ofereça `main (Recomendado)` e
+   "Criar uma nova branch".
+   Para as demais, o usuário digita o nome ou o número em "Other".
+   Aguarde a resposta. Não presuma a escolha.
+5. Entre na branch escolhida:
+   - main: permaneça na main, já atualizada no passo 2. Antes da primeira
+     alteração de arquivo, sugira um nome de branch, peça confirmação e rode
+     `git checkout -b <nome>`.
+   - Nova: peça o nome e rode `git checkout -b <nome>` a partir da main.
+   - Existente: `git checkout <nome>` e `git pull --ff-only`, se ela tiver remoto.
+6. Confirme a branch atual com `git branch --show-current` e só então comece a tarefa.
+
+### Regras
+
+- Nunca edite arquivos, faça commit ou push diretamente na main.
+- Não pule este fluxo, mesmo que a tarefa pareça pequena.
+- Se o usuário já informou a branch na mensagem, não pergunte de novo:
+  execute os demais passos com ela.
+
 ## Plano de implementação
 
 <!-- - Documente features dos itens implementados em docs/FEATURES.md -->
