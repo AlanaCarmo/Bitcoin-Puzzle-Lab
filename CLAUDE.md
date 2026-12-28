@@ -20,6 +20,59 @@ Origem: https://github.com/lmajowka/btc-finder
 - `docs/specs/`: uma spec por área (busca sequencial, busca por blocos, interface web).
 - `docs/tasks.md`: backlog de melhorias com critérios de aceite (T-xx), derivado dos pontos de atenção (PA-xx).
 
+## Testes
+
+- Linguagem: JavaScript, Node.js 20 com ES Modules.
+- Ferramenta: runner nativo `node --test` com `node:assert/strict` e `t.mock`, sem dependências extras.
+- Local: `test/<modulo>.test.js`; utilitários em `test/helpers.js` e `test/terminal.js`.
+- Comando: `npm test` (roda `node --test test/*.test.js`).
+- O resultado esperado de cada teste vem de `docs/requirements.md`, fonte oficial das regras de negócio. Cada teste cita a RN que protege.
+
+## Fluxo de branch (obrigatório)
+
+Execute este fluxo ANTES de qualquer outra tarefa, em dois momentos:
+- ao iniciar uma sessão, já na primeira mensagem do usuário;
+- depois que um PR for concluído (merge feito).
+
+### Passos
+
+1. Rode `git status --porcelain`. Se houver alterações não commitadas, PARE,
+   mostre os arquivos e pergunte se deve fazer commit, stash ou cancelar.
+   Nunca descarte alterações por conta própria.
+2. Atualize a main:
+   - `git checkout main`
+   - `git pull --ff-only origin main`
+   Se algum comando falhar, PARE e mostre o erro. Não use `reset --hard` nem `--force`.
+3. Liste as branches abertas (ainda não mescladas na main), da mais recente
+   para a mais antiga:
+   - `git fetch --prune origin`
+   - `git for-each-ref --sort=-committerdate --no-merged=origin/main --format='%(refname:short) | %(committerdate:relative)' refs/heads refs/remotes/origin`
+   Se uma branch existir local e no remoto, mostre-a uma vez só, sem o prefixo `origin/`.
+   Se houver mais de 3, mostre antes a lista completa numerada em texto.
+4. Use a ferramenta AskUserQuestion para perguntar:
+   "Em qual branch devemos trabalhar?"
+   As opções devem seguir esta ordem:
+   1. `main (Recomendado)`: voltar para a main atualizada e começar dela
+   2. a 4. As 3 branches abertas mais recentes, com a data do último commit
+   Se não houver branches abertas, ofereça `main (Recomendado)` e
+   "Criar uma nova branch".
+   Para as demais, o usuário digita o nome ou o número em "Other".
+   Aguarde a resposta. Não presuma a escolha.
+5. Entre na branch escolhida:
+   - main: permaneça na main, já atualizada no passo 2. Antes da primeira
+     alteração de arquivo, sugira um nome de branch, peça confirmação e rode
+     `git checkout -b <nome>`.
+   - Nova: peça o nome e rode `git checkout -b <nome>` a partir da main.
+   - Existente: `git checkout <nome>` e `git pull --ff-only`, se ela tiver remoto.
+6. Confirme a branch atual com `git branch --show-current` e só então comece a tarefa.
+
+### Regras
+
+- Nunca edite arquivos, faça commit ou push diretamente na main.
+- Não pule este fluxo, mesmo que a tarefa pareça pequena.
+- Se o usuário já informou a branch na mensagem, não pergunte de novo:
+  execute os demais passos com ela.
+
 ## Plano de implementação
 
 <!-- - Documente features dos itens implementados em docs/FEATURES.md -->
@@ -28,9 +81,11 @@ Origem: https://github.com/lmajowka/btc-finder
 - Em cada pergunta, inclua a opção "Solicitar nova melhoria", para que o usuário possa propor itens que ainda não estejam no roadmap.
 - Ao concluir uma task, faça o commit no git somente após a aprovação explícita do usuário.
 - Antes de commitar, mostre a mensagem de commit sugerida e aguarde o ok.
+- Alterações pedidas diretamente no prompt, fora das tasks, seguem o mesmo fluxo de envio ao GitHub: mensagem de commit sugerida, commit após aprovação, push após nova aprovação e pergunta sobre abrir PR.
 
 ## Como trabalhar neste projeto
 
+- Responda ao usuário sempre em português (pt-br), inclusive em mensagens intermediárias, resumos, perguntas e descrições de comandos e ferramentas.
 - Antes de alterar uma área, leia a spec dela e as RN envolvidas.
 - Todas as decisões devem ser documentadas em docs/DECISIONS.md
 - Documente eventuais gaps em docs/GAPS.md e sua mitigação se aplicavel.
@@ -54,7 +109,6 @@ Origem: https://github.com/lmajowka/btc-finder
   - para cada opção descrever "que é", "exemplo", "pros", "contras"
   - e uma opção em branco para o usuario escrever outro item se necessario
   - questionario e alternativas em pt-br
-- Perguntas ao usuário e descrições de comandos e ferramentas sempre em pt-br.
 - Novas regras de definição devem ser incluidas em CLAUDE.md mediante solicitação.
 - Evite puxar informações extensas para a janela de contexto, preze por uso eficiente de tokens.
 - Jamais utilizar credenciais reais nos testes de integração.
@@ -80,7 +134,7 @@ Origem: https://github.com/lmajowka/btc-finder
 - Nunca abra um pull request sem antes rodar o subagente `qa-pr` na versão atual do código.
 - Ao chamar o `qa-pr`, passe a descrição da tarefa, os critérios de aceite e a branch de destino.
 - Conforme o veredito:
-  - **APROVADO**: faça commit dos testes novos, abra o PR e inclua o relatório do QA na descrição.
+  - **APROVADO**: mostre a mensagem de commit dos testes novos e aguarde o ok; depois siga a skill `criar-pr`, incluindo o relatório do QA na descrição.
   - **REPROVADO**: não abra o PR. Mostre as falhas, corrija o código da aplicação e rode o `qa-pr` de novo. Se reprovar duas vezes seguidas pelo mesmo motivo, pare e pergunte ao usuário.
   - **PRECISA DE DECISÃO**: não abra o PR. Mostre ao usuário a regra antiga, a nova e o teste afetado, e espere a resposta. Se o usuário confirmar a mudança de regra, chame o `qa-pr` de novo informando essa confirmação, para que ele atualize o teste.
   - **BLOQUEADO**: não abra o PR. Informe ao usuário o que impediu os testes.
