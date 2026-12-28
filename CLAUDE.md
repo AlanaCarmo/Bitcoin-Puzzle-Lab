@@ -85,7 +85,7 @@ Execute este fluxo ANTES de qualquer outra tarefa, em dois momentos:
 
 ## Como trabalhar neste projeto
 
-- Responda ao usuário sempre em português (pt-br), inclusive nas mensagens intermediárias e nos resumos.
+- Responda ao usuário sempre em português (pt-br), inclusive em mensagens intermediárias, resumos, perguntas e descrições de comandos e ferramentas.
 - Antes de alterar uma área, leia a spec dela e as RN envolvidas.
 - Todas as decisões devem ser documentadas em docs/DECISIONS.md
 - Documente eventuais gaps em docs/GAPS.md e sua mitigação se aplicavel.
@@ -128,6 +128,17 @@ Execute este fluxo ANTES de qualquer outra tarefa, em dois momentos:
     - Não use separadores textuais, emojis, e evite poluição textual comente apenas o que for relevante com a perspectiva de lógica de código ou RN.
     - Adote sempre uma única forma de fazer cada tarefa, priorizando simplicidade e consistência.
     - Nos testes unitarios jamais utilizar credenciais de ambientes reais.
+
+## QA antes de todo pull request
+
+- Nunca abra um pull request sem antes rodar o subagente `qa-pr` na versão atual do código.
+- Ao chamar o `qa-pr`, passe a descrição da tarefa, os critérios de aceite e a branch de destino.
+- Conforme o veredito:
+  - **APROVADO**: mostre a mensagem de commit dos testes novos e aguarde o ok; depois siga a skill `criar-pr`, incluindo o relatório do QA na descrição.
+  - **REPROVADO**: não abra o PR. Mostre as falhas, corrija o código da aplicação e rode o `qa-pr` de novo. Se reprovar duas vezes seguidas pelo mesmo motivo, pare e pergunte ao usuário.
+  - **PRECISA DE DECISÃO**: não abra o PR. Mostre ao usuário a regra antiga, a nova e o teste afetado, e espere a resposta. Se o usuário confirmar a mudança de regra, chame o `qa-pr` de novo informando essa confirmação, para que ele atualize o teste.
+  - **BLOQUEADO**: não abra o PR. Informe ao usuário o que impediu os testes.
+- Se o código da aplicação mudar depois da aprovação, rode o `qa-pr` novamente.
 
 ## Convenções do código
 

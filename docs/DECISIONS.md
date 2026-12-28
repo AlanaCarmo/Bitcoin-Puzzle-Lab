@@ -28,3 +28,10 @@ Registro das decisões do projeto. Cada item: contexto, decisão e consequência
   - Testes que gravam `keys.txt` rodam em pasta temporária; nenhuma chamada de rede, Docker ou `.env`.
   - Ficaram fora por exigirem mudança no código: RN-10, RN-13 (encerramento pelo processo principal), RN-12 (limite de memória), RN-14, RN-15 com resposta "sim", RN-16 e RN-17.
 - Consequência: a suíte roda em Docker (`node:20`), pois não há Node no host (G-02); 34 testes passam.
+
+## D-04 Regras do CLAUDE.md após o merge da main na branch do QA
+
+- Data: 2026-12-28
+- Contexto: o merge da `main` em `docs/claude-md-qa-pr` não teve conflito de texto, mas deixou duas regras de idioma sobrepostas e o veredito APROVADO do `qa-pr` autorizando commit e PR sem confirmação, em conflito com as regras de commit e com a skill `criar-pr`.
+- Decisão: unir as regras de idioma em uma só; o APROVADO passa a exigir o ok da usuária para o commit dos testes novos e a seguir a skill `criar-pr`.
+- Consequência: o QA não dispensa nenhuma aprovação; commit, push e PR seguem o fluxo de confirmação do `CLAUDE.md`.
