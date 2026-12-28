@@ -36,6 +36,7 @@ Prioridade sugerida: busca (T-01 a T-04), depois segurança (T-05 e T-06), depoi
 - [ ] **T-08** Criar testes com `node --test` para: conversão chave para hexadecimal de 64 caracteres, derivação de endereço (a chave `0x1` deve gerar `1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH`, o primeiro endereço de `wallets.js`), divisão em blocos e leitura de `ranges.js` (regra 2^(N-1) a 2^N - 1).
   Origem: T-13 (PA-09).
   Aceite: `npm test` passa em Docker.
+  Andamento: base de testes criada em `test/` (D-03); `npm test` passa em Docker. Falta cobrir derivação de endereço isolada e as regras listadas em G-01.
 - [ ] **T-09** Documentação: adicionar ao README a seção "O que é o projeto" e corrigir as referências desatualizadas ao Docker (tabela do README cita imagem `node:14` que clona o repositório; RNF-01 em `docs/requirements.md` cita `node:14` e `Dockerfile.local`).
   Origem: T-14 (PA-09) e item novo.
   Aceite: README e RNF-01 descrevem o `Dockerfile` atual (`node:20`, código local).
