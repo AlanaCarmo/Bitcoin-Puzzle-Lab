@@ -4,8 +4,8 @@ Lacunas conhecidas do projeto e do ambiente, com a mitigação quando houver. Ga
 
 ## G-01 Sem testes automatizados
 
-- Gap: a base de testes existe (`test/`, D-03), mas ainda não foi executada, e RN-10, RN-12 (limite de memória), RN-13 (encerramento pelo processo principal), RN-14, RN-16 e RN-17 seguem sem teste, pois exigem mudança no código. O RNF-04 do `requirements.md` ("não há testes") ficou desatualizado.
-- Mitigação: rodar `npm test` em ambiente com Node 20 (G-02). Cobrir as regras restantes quando as tasks de código as tornarem testáveis.
+- Gap: a base de testes existe (`test/`, D-03), mas RN-10, RN-12 (limite de memória), RN-13 (encerramento pelo processo principal), RN-14, RN-16 e RN-17 seguem sem teste, pois exigem mudança no código. O RNF-04 do `requirements.md` ("não há testes") ficou desatualizado.
+- Mitigação: rodar `npm test` em Docker (G-02). Cobrir as regras restantes quando as tasks de código as tornarem testáveis.
 
 ## G-02 Node.js ausente na máquina de desenvolvimento
 
@@ -49,3 +49,8 @@ Lacunas conhecidas do projeto e do ambiente, com a mitigação quando houver. Ga
 
 - Gap: a tabela de modos do `requirements.md` diz "sequencial a partir do mínimo da faixa", mas a chave mínima não é testada; o teste fixa o início em mínimo + 1, por decisão da usuária (D-03). Isso conflita com o aceite da T-01.
 - Mitigação: deixar explícito no `requirements.md` e revisar o aceite da T-01 quando ela for implementada.
+
+## G-10 Contagem de chaves sem teste acima de 2^53
+
+- Gap: a RN-05 pede o número de chaves igual a máximo - mínimo, mas `escolherCarteira.js` usa `parseInt(BigInt)` e arredonda acima de 2^53 (carteira 70 exibe `590.295.810.358.705.700.000` em vez de `590.295.810.358.705.651.711`). O teste que expunha isso foi removido; só a carteira 161 é verificada.
+- Mitigação: T-04. Recriar o teste junto com a correção.

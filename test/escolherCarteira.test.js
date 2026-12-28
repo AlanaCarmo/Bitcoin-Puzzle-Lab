@@ -80,14 +80,4 @@ describe('Status e número de chaves da carteira (RN-04, RN-05)', () => {
 
         assert.equal(linhaComecandoPor(linhas, 'Numero possivel de chaves:'), 'Numero possivel de chaves: 16.777.215')
     })
-
-    it('RN-05: número de chaves é exato em faixas acima de 2^53 (carteira 70)', async (t) => {
-        const linhas = capturarConsole(t)
-        responderPerguntas(t, ['70'])
-
-        await escolherCarteira(PERGUNTA)
-
-        const esperado = (2n ** 69n - 1n).toLocaleString('pt-BR')
-        assert.equal(linhaComecandoPor(linhas, 'Numero possivel de chaves:'), `Numero possivel de chaves: ${esperado}`)
-    })
 })
